@@ -89,7 +89,8 @@ Using password method 0x434C49434B, what is the password to open the door?
 
 """
 
-from typing import Generator
+from collections.abc import Generator
+
 from loguru import logger
 
 DIAL_SIZE = 100
