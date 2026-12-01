@@ -21,26 +21,23 @@ advent_of_code/
 
 ## Setup
 
-This project uses [PDM](https://pdm-project.org/) for dependency management.
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
-1. Install PDM (if not already installed):
-   ```bash
-   pip install pdm
-   ```
+1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) (if not already installed).
 
 2. Install project dependencies:
    ```bash
-   pdm install
+   uv sync
    ```
 
 ## Usage
 
 ### Running a Solution
 
-Use the `aoc` command to run solutions:
+Use the `aoc.py` script to run solutions:
 
 ```bash
-pdm run aoc --year <YEAR> --day <DAY> --part <PART> [--test] [--debug]
+uv run aoc.py --year <YEAR> --day <DAY> --part <PART> [--test] [--debug]
 ```
 
 **Arguments:**
@@ -55,13 +52,13 @@ pdm run aoc --year <YEAR> --day <DAY> --part <PART> [--test] [--debug]
 
 ```bash
 # Run part 1 of day 1 for 2025
-pdm run aoc --year 2025 --day 1 --part 1
+uv run aoc.py --year 2025 --day 1 --part 1
 
 # Run part 2 with test input
-pdm run aoc --year 2025 --day 1 --part 2 --test
+uv run aoc.py --year 2025 --day 1 --part 2 --test
 
 # Run with debug logging
-pdm run aoc --year 2025 --day 1 --part 1 --debug
+uv run aoc.py --year 2025 --day 1 --part 1 --debug
 ```
 
 ### Setting Up a New Day
@@ -69,7 +66,7 @@ pdm run aoc --year 2025 --day 1 --part 1 --debug
 Use the `setup_day.py` script to scaffold a new day:
 
 ```bash
-pdm run python setup_day.py --year <YEAR> --day <DAY>
+uv run setup_day.py --year <YEAR> --day <DAY>
 ```
 
 This will create:
@@ -81,7 +78,7 @@ This will create:
 **Example:**
 
 ```bash
-pdm run python setup_day.py --year 2025 --day 4
+uv run setup_day.py --year 2025 --day 4
 ```
 
 ## License
