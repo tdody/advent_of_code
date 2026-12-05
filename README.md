@@ -43,8 +43,8 @@ uv run aoc.py --year <YEAR> --day <DAY> --part <PART> [--test] [--debug]
 **Arguments:**
 
 - `--year`: The year of the challenge (e.g., 2024, 2025)
-- `--day`: The day number (1-25)
-- `--part`: The part number (1 or 2)
+- `--day`: The day number (1-25). Use it with `--part`.
+- `--part`: The part number (1 or 2). Use it with `--day`.
 - `--test`: (Optional) Run with test input instead of the full input
 - `--debug`: (Optional) Enable debug logging
 
@@ -59,6 +59,24 @@ uv run aoc.py --year 2025 --day 1 --part 2 --test
 
 # Run with debug logging
 uv run aoc.py --year 2025 --day 1 --part 1 --debug
+```
+
+### Running a Whole Year
+
+Omit `--day` and `--part` to run all the days of a year:
+
+```bash
+uv run aoc.py --year <YEAR> [--test] [--debug]
+```
+
+The script prints the run time of each part and the total run time:
+
+```
+  Day  Part 1 (ms)  Part 2 (ms)
+    1         0.76         0.61
+    2         1.78         0.76
+    3        43.95       765.78
+Total                    813.62
 ```
 
 ### Setting Up a New Day

@@ -6,7 +6,9 @@ import argparse
 import importlib
 import os
 import sys
+import time
 from collections.abc import Callable
+from pathlib import Path
 
 from loguru import logger
 
@@ -29,6 +31,37 @@ def run_day(year_index: int, day_index: int, part: int) -> Callable:
         raise ValueError("Invalid part selected.")
 
 
+def input_file_path(year: int, day: int, test: bool) -> str:
+    file_path = f"{year}/inputs/day_{day}_input" + ("_test" if test else "") + ".txt"
+    if not os.path.exists(file_path):
+        raise ValueError(f"File not found: {file_path}")
+    return file_path
+
+
+def run_year(year: int, test: bool) -> None:
+    """Run every day of the year and print the run time of each part."""
+    days = sorted(
+        int(path.stem.removeprefix("day_"))
+        for path in Path(f"{year}/src").glob("day_*.py")
+    )
+    if not days:
+        raise ValueError(f"Year {year} has no day modules.")
+
+    print(f"{'Day':>5} {'Part 1 (ms)':>12} {'Part 2 (ms)':>12}")
+    total = 0.0
+    for day in days:
+        file_path = input_file_path(year, day, test)
+        run_times = []
+        for part in (1, 2):
+            solve = run_day(year, day, part)
+            start = time.perf_counter()
+            solve(file_path)
+            run_times.append((time.perf_counter() - start) * 1000)
+        total += sum(run_times)
+        print(f"{day:>5} {run_times[0]:>12.2f} {run_times[1]:>12.2f}")
+    print(f"{'Total':>5} {total:>25.2f}")
+
+
 def main():
     """Main entry point for the aoc script."""
     argsparse = argparse.ArgumentParser()
@@ -36,7 +69,9 @@ def main():
         "--year", type=int, help="The year of the challenge to run.", required=True
     )
     argsparse.add_argument(
-        "--day", type=int, help="The day of the challenge to run.", required=True
+        "--day",
+        type=int,
+        help="The day of the challenge to run. Omit it to run the whole year.",
     )
     argsparse.add_argument(
         "--test",
@@ -44,7 +79,7 @@ def main():
         action="store_true",
     )
     argsparse.add_argument(
-        "--part", type=int, help="The part of the challenge to run.", required=True
+        "--part", type=int, help="The part of the challenge to run. Use it with --day."
     )
     argsparse.add_argument(
         "--debug",
@@ -53,6 +88,8 @@ def main():
     )
 
     args = argsparse.parse_args()
+    if (args.day is None) != (args.part is None):
+        argsparse.error("--day and --part go together.")
     year = args.year
     day = args.day
     part = args.part
@@ -71,11 +108,11 @@ def main():
         logger.debug(f"Debug mode enabled. Running year {year}, day {day}, part {part}")
     # When debug is False, no handler is added, so logs are suppressed
 
-    file_path = f"{year}/inputs/day_{day}_input" + ("_test" if test else "") + ".txt"
+    if day is None:
+        run_year(year, test)
+        return
 
-    if not os.path.exists(file_path):
-        raise ValueError(f"File not found: {file_path}")
-
+    file_path = input_file_path(year, day, test)
     logger.debug(f"Input file: {file_path}")
     result = run_day(year, day, part)(file_path)
     logger.debug(f"Result: {result}")
